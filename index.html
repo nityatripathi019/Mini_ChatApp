@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatApp</title>
+  <link rel="stylesheet" href="index.css">
+
+</head>
+
+<body>
+  <h1>Chatting App</h1>
+  <div class="chat-container">
+    <div class="allmessage"></div>
+    <form action="" id="form">
+      <input type="text" placeholder="write your msg here..." autocomplete="off" id="input"> <br>
+      <button id="btn">send</button>
+
+    </form>
+  </div>
+
+
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+
+    const socket = io();
+    const btn = document.getElementById("btn");
+    const input = document.getElementById("input");
+    const allmessage = document.querySelector(".allmessage");
+
+
+
+    socket.on("message", (data) => {
+      const div = document.createElement("div");
+
+      div.classList.add("message");
+
+      if (data.sender === socket.id) {
+        div.classList.add("sent");
+      } else {
+        div.classList.add("received");
+      }
+
+      div.innerText = data.text;
+
+      allmessage.appendChild(div);
+
+      allmessage.scrollTop = allmessage.scrollHeight;
+    });
+
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const msg = input.value;
+
+      console.log(msg);
+      socket.emit("chat msg", msg);
+      input.value = " ";
+
+    })
+  </script>
+</body>
+
+</html>
