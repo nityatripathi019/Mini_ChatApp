@@ -85,7 +85,7 @@ npm run dev
 2. Visit:
 
 ```
-http://localhost:3000
+http://localhost:8000
 ```
 
 3. Open the app in multiple browser tabs or windows.
